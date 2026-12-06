@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MY TRADING KPI TRACKER</title>
+<style>
+:root{--bg:#070b14;--c:#0f1626;--c2:#17203a;--l:#26324d;--t:#e9eefb;--m:#8d9cb8;--g:#22c55e;--gd:#0e3a22;--r:#ef4444;--rd:#4a1618;--gold:#f5c542;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 500px at 50% -150px,#16264a,var(--bg));color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+.w{max-width:1040px;margin:0 auto;padding:16px 14px 70px}
+h1{margin:0;font-size:clamp(20px,4.5vw,30px);letter-spacing:1px;color:var(--gold)}
+h2{margin:0 0 12px;font-size:15px;color:var(--m);text-transform:uppercase;letter-spacing:1px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--c);border:1px solid var(--l);border-radius:99px;padding:8px 16px;font-weight:700}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;color:var(--t);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.3}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.tab{flex:1;min-width:86px;padding:16px 10px;font-size:17px;font-weight:700;background:var(--c2);color:var(--m);border:1px solid var(--l)}
+.tab.on{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.p{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px;margin-bottom:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar>*{flex:1;min-width:130px}
+input,select{background:var(--c2);border:1px solid var(--l);color:var(--t);border-radius:14px;padding:14px;font-size:18px;width:100%}
+.btn{padding:16px 18px;font-size:17px;font-weight:700;background:var(--c2);border:1px solid var(--l)}
+.gold{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.ban{border-radius:18px;padding:18px 20px;margin-bottom:14px;border:2px solid var(--g);background:var(--gd)}
+.ban b{font-size:clamp(20px,5vw,32px);letter-spacing:1px}.ban small{display:block;margin-top:4px;font-size:16px;color:#cfe9d9}
+.ban.stop{border-color:var(--r);background:var(--rd);animation:pl 1.2s infinite}.ban.stop small{color:#ffd2d2}
+.ban.wk{border-color:var(--gold);background:#3a2f0a}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(239,68,68,.25)}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px}
+.k i{display:block;font-style:normal;color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.k b{display:block;font-size:clamp(22px,5vw,32px);margin-top:4px;font-variant-numeric:tabular-nums}
+.pos{color:var(--g)}.neg{color:var(--r)}.au{color:var(--gold)}
+.bt{padding:26px 8px;font-size:clamp(22px,5vw,32px);font-weight:800;border-radius:18px}
+.bt:active{transform:scale(.97)}.win{background:var(--g);color:#052310}.loss{background:var(--r);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.q{padding:12px 16px;border-radius:99px;border:1px solid var(--l);background:var(--c2);color:var(--m);font-size:16px}
+.q.on{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid var(--l);font-size:17px}
+.r:last-child{border:0}.r small{color:var(--m);flex-basis:100%}
+.bd{font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
+.bd.W{background:var(--gd);color:var(--g)}.bd.L{background:var(--rd);color:var(--r)}
+.ck{display:flex;gap:14px;align-items:center;padding:14px 6px;font-size:17px;cursor:pointer;user-select:none;border-radius:12px}
+.ck:active{background:var(--c2)}
+.bx{width:30px;height:30px;border-radius:9px;border:2px solid var(--l);display:grid;place-items:center;color:transparent;flex:none}
+.ck.on .bx{background:var(--g);border-color:var(--g);color:#052310}
+.ch{width:100%;height:auto}.ch text{fill:#8d9cb8;font-size:11px}
+.em{color:var(--m);padding:10px 4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ch0{text-align:center;color:var(--m);font-size:13px}
+.cd{min-height:58px;border-radius:12px;background:var(--c2);padding:6px;cursor:pointer;font-size:14px}
+.cd small{display:block;font-size:12px;margin-top:2px}
+.cw{background:var(--gd);color:var(--g)}.cl{background:var(--rd);color:var(--r)}.sel{outline:2px solid var(--gold)}
+.mid{text-align:center;font-weight:700;font-size:18px}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#241a00;padding:14px 22px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw;text-align:center}
+#ts.on{opacity:1}
+@media(max-width:640px){.cd{min-height:48px;padding:4px;font-size:12px}.cd small{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>MY TRADING KPI TRACKER</h1><div class="chip" id="ov"></div></header>
+<div class="tabs" id="tabs"></div>
+<div id="main"></div>
+</div>
+<div id="ts"></div>
+<script>
+var KEY="mtkt.v1",MP=25,MW=3,ML=2,MT=4;
+var DISC=["Followed trading plan","No revenge trading","No FOMO","No overtrading","Followed risk management","Stopped when KPI limit reached"];
+var QC=["A+ setup","Stop loss set","Within plan"];
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var $=function(i){return document.getElementById(i)};
+var pad=function(n){return String(n).padStart(2,"0")};
+var dk=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+var pd=function(s){var a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[2])};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var m2=function(n){return(n<0?"-":n>0?"+":"")+"$"+Math.abs(n).toFixed(2)};
+var m0=function(n){return(n<0?"-":"+")+"$"+Math.abs(n).toFixed(0)};
+var cl=function(n){return n>0?"pos":n<0?"neg":""};
+var D={days:{}};
+try{var rw=localStorage.getItem(KEY);if(rw){var pp=JSON.parse(rw);if(pp&&pp.days)D=pp}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Storage error: data not saved")}}
+var now=new Date(),cur=dk(now),wk=cur,mo={y:now.getFullYear(),m:now.getMonth()},tab="today",q=[false,false,false];
+function get(k){return D.days[k]||{trades:[],disc:[]}}
+function ens(k){return D.days[k]||(D.days[k]={trades:[],disc:DISC.map(function(){return false})})}
+function toast(t){var e=$("ts");e.textContent=t;e.className="on";clearTimeout(toast.h);toast.h=setTimeout(function(){e.className=""},3200)}
+function st(d){var w=0,l=0,gp=0,gl=0,why=[];d.trades.forEach(function(t){if(t.r=="W"){w++;gp+=t.a}else{l++;gl+=t.a}});var n=w+l;
+if(w>=MW)why.push("3 WIN");if(l>=ML)why.push("2 LOSS");if(n>=MT)why.push("4 TRADES");
+var ds=Math.round((d.disc||[]).filter(Boolean).length/DISC.length*100);
+return{w:w,l:l,n:n,gp:gp,gl:gl,net:gp-gl,why:why,stop:why.length>0,ds:ds,ok:n>0&&ds==100}}
+function agg(keys){var a={w:0,l:0,n:0,gp:0,gl:0,pd:0,ld:0,fol:0,td:0,days:[]};
+keys.forEach(function(k){var s=st(get(k));if(!s.n)return;a.td++;a.w+=s.w;a.l+=s.l;a.n+=s.n;a.gp+=s.gp;a.gl+=s.gl;if(s.net>0)a.pd++;else if(s.net<0)a.ld++;if(s.ok)a.fol++;a.days.push([k,s.net])});
+a.net=a.gp-a.gl;a.wr=a.n?a.w/a.n*100:0;return a}
+function tradedKeys(){return Object.keys(D.days).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&get(k).trades.length}).sort()}
+function K(l,v,c){return'<div class="k"><i>'+l+'</i><b class="'+(c||"")+'">'+v+'</b></div>'}
+function sumCards(a){return'<div class="g">'+K("Wins",a.w,"pos")+K("Losses",a.l,"neg")+K("Trades",a.n)+K("Gross profit",m2(a.gp),"pos")+K("Gross loss",a.gl?"-$"+a.gl.toFixed(2):"$0.00","neg")+K("Net P/L",m2(a.net),cl(a.net))+K("Win rate",a.wr.toFixed(1)+"%","au")+K("Profitable days",a.pd,"pos")+K("Losing days",a.ld,"neg")+K("Rules followed days",a.fol,"au")+'</div>'}
+/* charts */
+function bars(v,lb,f,col){if(!v.length)return'<div class="em">No data yet.</div>';var W=640,H=210,z=H/2,n=v.length,bw=W/n,mx=Math.max(1,Math.max.apply(null,v.map(Math.abs))),s='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="ch"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" stroke="#2a3550"/>';
+v.forEach(function(x,i){var h=Math.abs(x)/mx*(z-22),cx=i*bw+bw/2,w=Math.min(bw*.7,52);s+='<rect x="'+(cx-w/2)+'" y="'+(x>=0?z-h:z)+'" width="'+w+'" height="'+Math.max(h,1.5)+'" rx="4" fill="'+(col||(x>=0?"#22c55e":"#ef4444"))+'"/>'+(n>10?"":'<text x="'+cx+'" y="'+(x>=0?z-h-5:z+h+12)+'" text-anchor="middle">'+f(x)+'</text>')+'<text x="'+cx+'" y="'+(H+13)+'" text-anchor="middle">'+lb[i]+'</text>'});return s+"</svg>"}
+function line(v,lb){if(!v.length)return'<div class="em">No data yet.</div>';var W=640,H=220,p=40,n=v.length,mn=Math.min(0,Math.min.apply(null,v)),mx=Math.max(0,Math.max.apply(null,v)),rg=mx-mn||1;
+var X=function(i){return n==1?W/2:p+i*(W-2*p)/(n-1)},Y=function(x){return 16+(mx-x)/rg*(H-40)};
+var s='<svg viewBox="0 0 '+W+' '+H+'" class="ch"><line x1="0" x2="'+W+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#2a3550"/><polyline fill="none" stroke="#f5c542" stroke-width="3" stroke-linejoin="round" points="'+v.map(function(x,i){return X(i)+","+Y(x)}).join(" ")+'"/>';
+v.forEach(function(x,i){s+='<circle cx="'+X(i)+'" cy="'+Y(x)+'" r="'+(n>40?2:4)+'" fill="'+(x>=0?"#22c55e":"#ef4444")+'"/>'});
+s+='<text x="'+X(n-1)+'" y="'+(Y(v[n-1])-9)+'" text-anchor="end">'+m2(v[n-1])+'</text><text x="'+X(0)+'" y="'+(H-6)+'" text-anchor="start">'+lb[0]+'</text><text x="'+X(n-1)+'" y="'+(H-6)+'" text-anchor="end">'+lb[n-1]+'</text></svg>';return s}
+/* views */
+function vToday(){var d=get(cur),s=st(d),dt=pd(cur),wkend=dt.getDay()%6==0,lock=s.stop||wkend;
+var h='<div class="bar"><input type="date" id="dp" value="'+cur+'" onchange="setDate(this.value)"><button class="btn gold" onclick="newDay()">NEW TRADING DAY</button></div>';
+h+='<div class="ban '+(s.stop?"stop":wkend?"wk":"")+'">'+(s.stop?'<b>🛑 STOP TRADING FOR TODAY!</b><small>Limit reached: '+s.why.join(" + ")+'. Trade entry is locked.</small>':wkend?'<b>Weekend: no trading</b><small>Trading days are Monday to Friday.</small>':'<b>✅ OK TO TRADE</b><small>'+(MT-s.n)+' trade'+(MT-s.n==1?"":"s")+' remaining today</small>')+'</div>';
+h+='<div class="g">'+K("Total WIN",s.w+" / "+MW,"pos")+K("Total LOSS",s.l+" / "+ML,"neg")+K("Total trades",s.n+" / "+MT)+K("Remaining trades",s.stop||wkend?0:MT-s.n,"au")+K("Total profit",m2(s.gp),"pos")+K("Total loss",s.gl?"-$"+s.gl.toFixed(2):"$0.00","neg")+K("Net P/L",m2(s.net),cl(s.net))+K("Status",s.stop?"STOP":wkend?"CLOSED":"ACTIVE",s.stop?"neg":"pos")+'</div>';
+if(!lock){h+='<div class="p"><h2>Trade #'+(s.n+1)+'</h2><div class="two"><input id="amt" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="Actual $ (kosong = $25)"><input id="nt" maxlength="200" placeholder="Optional notes"></div><div class="qs">'+QC.map(function(c,i){return'<button class="q'+(q[i]?" on":"")+'" onclick="tq(this,'+i+')">'+c+'</button>'}).join("")+'</div><div class="two"><button class="bt win" onclick="addT(\'W\')">WIN</button><button class="bt loss" onclick="addT(\'L\')">LOSS</button></div></div>'}
+h+='<div class="p"><h2>Today’s trades</h2>'+(d.trades.length?d.trades.map(function(t,i){return'<div class="r"><span class="au">#'+(i+1)+'</span><span class="bd '+t.r+'">'+(t.r=="W"?"WIN":"LOSS")+'</span><b class="'+(t.r=="W"?"pos":"neg")+'">'+m2(t.r=="W"?t.a:-t.a)+'</b><span style="margin-left:auto;color:var(--m)">'+esc(t.t||"")+' · setup '+(t.q||[]).filter(Boolean).length+'/3</span>'+(t.note?'<small>'+esc(t.note)+'</small>':'')+'</div>'}).join(""):'<div class="em">No trades recorded.</div>')+'<div class="bar" style="margin:12px 0 0"><button class="btn" onclick="undo()"'+(d.trades.length?"":" disabled")+'>↩ Undo last trade</button></div></div>';
+h+='<div class="p"><h2>Discipline checklist · <span class="au">'+s.ds+'%</span></h2>'+DISC.map(function(c,i){return'<div class="ck'+((d.disc||[])[i]?" on":"")+'" onclick="tg('+i+')"><span class="bx">✓</span><span>'+c+'</span></div>'}).join("")+'</div>';return h}
+function monOf(k){var d=pd(k);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function vWeek(){var m=monOf(wk),keys=[],nm=["Mon","Tue","Wed","Thu","Fri"],i;for(i=0;i<5;i++){var x=new Date(m);x.setDate(m.getDate()+i);keys.push(dk(x))}
+var f=new Date(m);f.setDate(m.getDate()+4);
+var h='<div class="bar"><button class="btn" onclick="shW(-7)">◀ Prev</button><div class="mid">'+keys[0]+' → '+keys[4]+'</div><button class="btn" onclick="shW(7)">Next ▶</button></div><div class="g">';
+keys.forEach(function(k,i){var s=st(get(k));h+='<div class="k" style="cursor:pointer" onclick="goDay(\''+k+'\')"><i>'+nm[i]+' '+k.slice(5)+'</i><b class="'+cl(s.net)+'">'+(s.n?m2(s.net):"—")+'</b><i style="margin-top:6px">'+s.w+'W · '+s.l+'L · '+s.n+' trades</i><i class="'+(s.stop?"neg":s.n?"pos":"")+'">'+(s.n?(s.stop?"STOP: "+s.why.join("+"):"Active"):"No trades")+'</i></div>'});
+var a=agg(keys);h+='</div>'+sumCards(a)+'<div class="p"><h2>Daily net P/L</h2>'+bars(keys.map(function(k){return st(get(k)).net}),nm,m0)+'</div><div class="p"><h2>Daily win rate %</h2>'+bars(keys.map(function(k){var s=st(get(k));return s.n?s.w/s.n*100:0}),nm,function(x){return x.toFixed(0)+"%"},"#f5c542")+'</div>';return h}
+function mBar(){var cy=new Date().getFullYear(),o="",y;for(y=Math.min(2024,mo.y);y<=Math.max(cy+1,mo.y);y++)o+='<option'+(y==mo.y?" selected":"")+'>'+y+'</option>';
+return'<div class="bar"><select id="ms" onchange="setMo()">'+MN.map(function(n,i){return'<option value="'+i+'"'+(i==mo.m?" selected":"")+'>'+n+'</option>'}).join("")+'</select><select id="ys" onchange="setMo()">'+o+'</select></div>'}
+function monKeys(){var p=mo.y+"-"+pad(mo.m+1)+"-";return tradedKeys().filter(function(k){return k.indexOf(p)==0})}
+function wom(k){var off=(new Date(mo.y,mo.m,1).getDay()+6)%7;return Math.floor((+k.slice(8)-1+off)/7)+1}
+function vMonth(){var keys=monKeys(),a=agg(keys),nw=wom(mo.y+"-"+pad(mo.m+1)+"-"+pad(new Date(mo.y,mo.m+1,0).getDate())),W=[],i;for(i=0;i<=nw;i++)W.push([]);keys.forEach(function(k){W[wom(k)].push(k)});
+var h=mBar()+'<div class="g">';var wa=[];for(i=1;i<=nw;i++){var x=agg(W[i]);wa.push(x);h+='<div class="k"><i>Week '+i+'</i><b class="'+cl(x.net)+'">'+(x.n?m2(x.net):"—")+'</b><i style="margin-top:6px">'+x.w+'W · '+x.l+'L · '+x.n+' trades</i></div>'}
+h+='</div>'+sumCards(a);
+var bd=a.days.slice().sort(function(p,q){return q[1]-p[1]}),act=wa.map(function(x,i){return[i+1,x]}).filter(function(p){return p[1].n}).sort(function(p,q){return q[1].net-p[1].net});
+h+='<div class="g">'+K("Trading days",a.td)+K("Best day",bd.length?bd[0][0].slice(5)+" "+m2(bd[0][1]):"—","pos")+K("Worst day",bd.length?bd[bd.length-1][0].slice(5)+" "+m2(bd[bd.length-1][1]):"—","neg")+K("Best week",act.length?"Week "+act[0][0]+" "+m2(act[0][1].net):"—","pos")+K("Worst week",act.length?"Week "+act[act.length-1][0]+" "+m2(act[act.length-1][1].net):"—","neg")+K("Days followed rules",a.fol,"au")+'</div>';
+h+='<div class="p"><h2>Monthly performance (daily net)</h2>'+bars(a.days.map(function(d){return d[1]}),a.days.map(function(d){return d[0].slice(8)}),m0)+'</div><div class="p"><h2>Weekly win rate %</h2>'+bars(wa.map(function(x){return x.wr}),wa.map(function(x,i){return"W"+(i+1)}),function(x){return x.toFixed(0)+"%"},"#f5c542")+'</div>';return h}
+function cal(){var y=mo.y,m=mo.m,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(x){return'<div class="ch0">'+x+'</div>'}).join(""),i,d;
+for(i=0;i<off;i++)h+="<div></div>";for(d=1;d<=dim;d++){var k=y+"-"+pad(m+1)+"-"+pad(d),s=st(get(k));h+='<div class="cd '+(s.n?(s.net>=0?"cw":"cl"):"")+(k==cur?" sel":"")+'" onclick="goDay(\''+k+'\')"><b>'+d+'</b>'+(s.n?'<small>'+m0(s.net)+'</small>':'')+'</div>'}return'<div class="cal">'+h+'</div>'}
+function hlist(){var s=($("sq")?$("sq").value:"").trim().toLowerCase();
+var ks=tradedKeys().reverse().filter(function(k){var d=get(k);return!s||(k+" "+d.trades.map(function(t){return(t.r=="W"?"win":"loss")+" "+(t.note||"")}).join(" ")).toLowerCase().indexOf(s)>=0});
+return ks.length?ks.map(function(k){var d=get(k),x=st(d);return'<div class="r" style="cursor:pointer" onclick="goDay(\''+k+'\')"><b>'+k+'</b><span class="pos">'+x.w+'W</span><span class="neg">'+x.l+'L</span><b class="'+cl(x.net)+'" style="margin-left:auto">'+m2(x.net)+'</b><small>'+esc(d.trades.map(function(t){return t.note}).filter(Boolean).join(" · ")||"No notes")+' · discipline '+x.ds+'%</small></div>'}).join(""):'<div class="em">No matching records.</div>'}
+function vHist(){var ks=tradedKeys(),a=agg(ks),run=0,eq=ks.map(function(k){run+=st(get(k)).net;return run});
+return mBar()+'<div class="p"><h2>Calendar · tap a day to open</h2>'+cal()+'</div><div class="g">'+K("Overall net profit",m2(a.net),cl(a.net))+K("Overall win rate",a.wr.toFixed(1)+"%","au")+K("Days traded",a.td)+'</div><div class="p"><h2>Equity curve</h2>'+line(eq,ks)+'</div><div class="p"><h2>Win rate by month</h2>'+bars(MN.map(function(n,i){var p=mo.y+"-"+pad(i+1)+"-";return agg(ks.filter(function(k){return k.indexOf(p)==0})).wr}),MN.map(function(n){return n.slice(0,3)}),function(x){return x.toFixed(0)+"%"},"#f5c542")+'</div><div class="p"><h2>Daily history</h2><input id="sq" placeholder="Search date (2026-12), notes, win, loss…" oninput="$(\'hl\').innerHTML=hlist()"><div id="hl" style="margin-top:10px">'+hlist()+'</div></div>'}
+function vData(){return'<div class="p"><h2>Data & backup</h2><p style="color:var(--m)">All records are saved automatically in this browser (localStorage), by local date. Starting a new day never deletes old records. Safari data can be cleared by iOS if the site is unused for a long time, so back up regularly.</p><div class="two"><button class="btn gold" onclick="expCSV()">Export CSV</button><button class="btn gold" onclick="expJSON()">Backup JSON</button></div><p style="color:var(--m)">Restore JSON merges into existing data (same dates are overwritten, other days are kept):</p><input type="file" accept="application/json,.json" onchange="restore(this)"></div>'}
+function render(){
+var dv=$("amt")?[$("amt").value,$("nt").value]:["",""],a=agg(tradedKeys());
+$("ov").innerHTML='Overall <span class="'+cl(a.net)+'">'+m2(a.net)+'</span>';
+$("tabs").innerHTML=[["today","Today"],["week","Week"],["month","Month"],["hist","History"],["data","Data"]].map(function(t){return'<button class="tab'+(tab==t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
+$("main").innerHTML={today:vToday,week:vWeek,month:vMonth,hist:vHist,data:vData}[tab]();
+if($("amt")){$("amt").value=dv[0];$("nt").value=dv[1]}}
+/* actions */
+function go(t){tab=t;render()}
+function goDay(k){cur=k;q=[false,false,false];tab="today";render();window.scrollTo(0,0)}
+function setDate(v){if(!v)return;cur=v;q=[false,false,false];render()}
+function newDay(){cur=dk(new Date());q=[false,false,false];tab="today";render();toast("New trading day started. Old records are kept.")}
+function tq(el,i){q[i]=!q[i];el.classList.toggle("on")}
+function tg(i){var d=ens(cur);d.disc[i]=!d.disc[i];save();render()}
+function undo(){var d=ens(cur);d.trades.pop();save();render()}
+function addT(r){var d=ens(cur),s=st(d);if(s.stop||pd(cur).getDay()%6==0){toast("Trading is locked for this day.");return}
+var v=$("amt").value.trim(),a=v===""?MP:Math.abs(parseFloat(v));
+if(!isFinite(a)||a<=0){toast("Enter a valid amount.");return}
+d.trades.push({r:r,a:Math.round(a*100)/100,note:$("nt").value.trim().slice(0,200),q:q.slice(),t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+q=[false,false,false];$("amt").value="";$("nt").value="";save();render();
+if(st(d).stop)toast("STOP TRADING FOR TODAY!")}
+function shW(n){var d=pd(wk);d.setDate(d.getDate()+n);wk=dk(d);render()}
+function setMo(){mo.m=+$("ms").value;mo.y=+$("ys").value;render()}
+function dl(n,t,ty){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function cs(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
+function expCSV(){var r=["date,trade_no,result,pnl,note,setup_checks,discipline_score"];tradedKeys().forEach(function(k){var d=get(k),s=st(d);d.trades.forEach(function(t,i){r.push([k,i+1,t.r=="W"?"WIN":"LOSS",(t.r=="W"?t.a:-t.a).toFixed(2),cs(t.note||""),(t.q||[]).filter(Boolean).length+"/3",s.ds+"%"].join(","))})});dl("trading-records.csv",r.join("\n"),"text/csv");toast("CSV exported")}
+function expJSON(){dl("trading-backup-"+dk(new Date())+".json",JSON.stringify(D,null,1),"application/json");toast("Backup saved")}
+function restore(inp){var f=inp.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result),c=0;if(!o||typeof o.days!="object")throw 0;
+Object.keys(o.days).forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;var s=o.days[k],d={trades:[],disc:DISC.map(function(_,i){return!!(s.disc&&s.disc[i])})};
+(Array.isArray(s.trades)?s.trades:[]).forEach(function(t){var a=Math.round(Math.abs(+t.a)*100)/100;if((t.r!="W"&&t.r!="L")||!(a>0&&isFinite(a))||st(d).stop)return;d.trades.push({r:t.r,a:a,note:String(t.note||"").slice(0,200),q:[0,1,2].map(function(i){return!!(t.q&&t.q[i])}),t:String(t.t||"").slice(0,10)})});
+D.days[k]=d;c++});save();render();toast("Restored "+c+" days")}catch(e){toast("Invalid backup file")}};fr.readAsText(f)}
+render();
+</script>
+</body>
+</html>
